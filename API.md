@@ -51,8 +51,8 @@ An object with the following fields
 ### Data - RequestProductResult
 
 An object with the following fields:
-- `valid`: an array of SKProductInformation. These are the successfully validated products
-- `invalid`: an array of strings. These are the ids of the invalid products
+- `valid`: an array of `SKProductInformation`. These are the successfully validated products
+- `invalid`: an array of `strings`. These are the ids of the invalid products
 
 ## Functions
 
