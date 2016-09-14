@@ -12,6 +12,9 @@ In the guide it says:
 
 RMStore does this behind the scenes for us, so dont worry about this. You will be able to use `addPurchase` only providing the `productIdentifier` string. However because of this it is critical that you have successfully called `requestProducts` and are sure the product identifier was valid before using it in `addPurchase`.
 
+### Price
+We return the price as a localized string. The reason for this is that JS only has doubles and we don't want floating point inaccuracy in prices. We have chose an exact string instead of a inexact numeric.
+
 
 # Detecting Irregular Activity
 
