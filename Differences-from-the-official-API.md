@@ -20,3 +20,8 @@ The guide says:
 > If your users have an account with you, in addition to their App Store accounts, provide this additional piece of information when requesting payment.
 
 The `addPurchase` & `restorePurchases` function can take an optional argument, which is then used as the `applicationUsername`. However like the guide says, this should be hashed in some secure way. This is outside the scope of the API.
+
+
+# Finishing the Transaction
+
+You do not have to do this yourself as it is handled by RMStore. It will finish after alerting you of success/failure.
