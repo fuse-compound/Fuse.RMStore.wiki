@@ -12,6 +12,9 @@ In the guide it says:
 
 RMStore does this behind the scenes for us, so dont worry about this. You will be able to use `addPurchase` only providing the `productIdentifier` string. However because of this it is critical that you have successfully called `requestProducts` and are sure the product identifier was valid before using it in `addPurchase`.
 
+
+# Detecting Irregular Activity
+
 The guide says:
 
 > If your users have an account with you, in addition to their App Store accounts, provide this additional piece of information when requesting payment.
