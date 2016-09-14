@@ -2,37 +2,50 @@
 
 These are actually just plain old objects with fields, but we give them names here for convenience.
 
+### enum - TransactionState
+
+One of the following strings:
+- "Purchasing"
+- "Purchased"
+- "Failed"
+- "Restored"
+- "Deferred"
+
+### Data - SKPaymentInfo
+- `productIdentifier`: `string`
+- `quantity`: `int`
+- `applicationUsername`: `string`
+
 ### Data - SKPaymentTransactionInfo
 
 An object with the following fields
-- payment
-- transactionState
-- transactionIdentifier
-- transactionDateUTC
-- error
+- `payment`: A `SKPaymentInfo` object
+- `transactionState`: a `TransactionState` string
+- `transactionIdentifier`: `string`
+- `transactionDateUTC`: `string` UTC time in ISO-8601 format
+- `error`: null or a `string`
 
-### Data - ReceiptTransactionInfo 
+### Data - ReceiptTransactionInfo
 
 An object with the following fields
-- quantity
-- productIdentifier
-- transactionIdentifier
-- originalTransactionIdentifier
-- purchaseDate
-- originalPurchaseDate
-- subscriptionExpirationDate
-- cancellationDate
-- webOrderLineItemID
+- `quantity`: `int`
+- `productIdentifier`: `string`
+- `transactionIdentifier`: `string`
+- `originalTransactionIdentifier`: `string
+- `purchaseDate`: `string` UTC time in ISO-8601 format
+- `originalPurchaseDate`: `string` UTC time in ISO-8601 format
+- `subscriptionExpirationDate`: `string` UTC time in ISO-8601 format
+- `cancellationDate`: `string` UTC time in ISO-8601 format
+- `webOrderLineItemID`: `int`
 
 ### Data - SKProductInformation
 
 An object with the following fields
-- price
-- priceLocale
-- localizedDescription
-- localizedDescription
-- productIdentifier
-- localizedTitle
+- `price`: `string`
+- `priceLocale`: `string`
+- `localizedDescription`: `string`
+- `productIdentifier`: `string`
+- `localizedTitle`: `string`
 
 
 ### Data - RequestProductResult
