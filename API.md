@@ -60,7 +60,8 @@ An object with the following fields:
 
 ### Function - getReceiptTransactions() -> array of ReceiptTransactionInfo objects
 
-### Function - requestProducts(productID0, productID1, .. etc) -> RequestProductResult object
+### Function - requestProducts([productID0, productID1, .. etc]) -> RequestProductResult object
+Takes a single array of strings. Those strings must be products IDs as defined on iTunesConnect.
 
 ### Function - addPayment(productID) -> Promise<SKPaymentTransactionInfo>
 ### Function - addPayment(productID, applicationUserName) -> Promise<SKPaymentTransactionInfo>
