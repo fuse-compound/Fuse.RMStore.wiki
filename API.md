@@ -61,7 +61,7 @@ See the [Restoring Purchased Products](https://github.com/fusetools/Fuse.RMStore
 
 ## getReceiptTransactions()
 
-*Returns:* Array<[ReceiptTransactionInfo](https://github.com/fusetools/Fuse.RMStore/wiki/API#data---receipttransactioninfo)`>`
+*Returns:* `Array<`[ReceiptTransactionInfo](https://github.com/fusetools/Fuse.RMStore/wiki/API#data---receipttransactioninfo)`>`
 
 Use this to get all the information the app has on what has been purchased.
 
