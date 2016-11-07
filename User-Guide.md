@@ -237,8 +237,7 @@ We have nothing to add here other than reiterate a couple of things.
 
 # Q/A
 
-## Q:
-I cannot add Products in my iTunesConnect account. What is happening?
+## Q: I cannot add Products in my iTunesConnect account. What is happening?
 
 ### A:
 If you have issues adding products in iTunesConnect then double check everything in 'Agreements Tax and banking'.
@@ -247,14 +246,12 @@ Apple are extremely strict on this stuff and yet they give very few decent warni
 
 The only issues we have seen with adding products has been related to legal documents.
 
-## Q:
-Do I need to have my app reviewed before I can add Purchases for testing?
+## Q: Do I need to have my app reviewed before I can add Purchases for testing?
 
 ### A:
 No
 
-## Q:
-What about this line at the top of my iTuneConnect account?
+## Q: What about this line at the top of my iTuneConnect account?
 
 > Once your binary has been updloaded and your first In-App Purchase has been submitted for review, additiional In-App Purchases can be submitted using the table below.
 
@@ -263,16 +260,15 @@ What about this line at the top of my iTuneConnect account?
 This does not stop adding and testing purchases. We did all our testing internally with that message showing in our account.
 
 
-## Q:
-Does my app need to be signed for release for testing purchases?
+## Q: Does my app need to be signed for release for testing purchases?
 
 ### A:
 Nope
 
-## Q:
-When I start my app I see a bunch of purchases like this:
+## Q: When I start my app I see a bunch of purchases like this:
 
-```2016-09-15 16:05:15.969 Opportunity[942:382537] RMStore: transaction purchased with product someproduct
+```
+2016-09-15 16:05:15.969 Opportunity[942:382537] RMStore: transaction purchased with product someproduct
 2016-09-15 16:05:16.030 Opportunity[942:382537] RMStore: transaction purchased with product someproduct
 2016-09-15 16:05:16.044 Opportunity[942:382537] RMStore: transaction purchased with product someproduct
 2016-09-15 16:05:16.057 Opportunity[942:382537] RMStore: transaction purchased with product someproduct
@@ -283,8 +279,9 @@ What happened?
 ### A:
 This most likely means that you have a subscription that has renewed. The reason it happened many times was because time goes faster for test accounts on iTunesConnect. See [here](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/StoreKitGuide/Chapters/Subscriptions.html#//apple_ref/doc/uid/TP40008267-CH7-SW8) for details
 
-## Q:
-Every time I refresh the receipt or restore purchases the user has to enter their credentials. This is a bad experience. What should I do?
+## Q: Every time I refresh the receipt or restore purchases the user has to enter their credentials.
+
+This is a bad experience. What should I do?
 
 ### A:
 
