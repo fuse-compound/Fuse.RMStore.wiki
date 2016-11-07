@@ -1,8 +1,63 @@
-## Data Layouts
+# Property
+
+## canMakePayments -> bool
+
+Returns `true` if the user can make purchases or `false` otherwise.
+
+This will be false in cases such as parental restrictions on the device.
+
+
+# Functions
+
+## requestProducts([productID0, productID1, .. etc]) -> Promise<[RequestProductResult]()> object
+
+Takes a single array of strings. Those strings must be products IDs as defined on iTunesConnect.
+
+The function will return a promise which will resolved to a `RequestProductResult`. That object contains the details of the products that can be bought and a list of all the ones that cannot.
+
+See the [Retrieving Product Information](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide#retrieving-product-information) section of the [User Guide](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide) for more details.
+
+
+## addPayment(productID) -> Promise<[SKPaymentTransactionInfo]()>
+## addPayment(productID, applicationUserName) -> Promise<[SKPaymentTransactionInfo]()>
+
+This will attempt a purchase of the product named by the `productID`.
+
+The optional `applicationUserName` argument is used when you want to assist Apple's fraud detection systems. See the [Detecting Irregular Activity](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide#detecting-irregular-activity) section of the [User Guide](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide) for more details
+
+
+## restoreTransactions() ->  Promise<Array<[SKPaymentTransactionInfo]()>>
+## restoreTransactions(applicationUserName) ->  Promise<Array<[SKPaymentTransactionInfo]()>>
+
+This sends a request to the App Store to restore all of your app’s completed transactions. The App Store generates a new transaction for each transaction that was previously completed.
+
+See the [Restoring Purchased Products](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide#restoring-purchased-products) section of the [User Guide](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide) for more details
+
+The optional `applicationUserName` argument is used when you want to assist Apple's fraud detection systems. See the [Detecting Irregular Activity](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide#detecting-irregular-activity) section of the [User Guide](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide) for more details
+
+
+## refreshReciept() -> Promise<string>
+
+Refreshing the receipt asks the App Store for the latest copy of the receipt. Refreshing a receipt does not create any new transactions. Although you should avoid refreshing multiple times in a row, this action would have same result as refreshing it just once.
+
+The string will be `success` on success and can be safely ignored
+
+See the [Restoring Purchased Products](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide#restoring-purchased-products) section of the [User Guide](https://github.com/fusetools/Fuse.RMStore/wiki/User-Guide) for more details
+
+
+## getReceiptTransactions() -> Array<[ReceiptTransactionInfo]()>
+
+Use this to get all the information the app has on what has been purchased.
+
+This does not require any interaction from the user.
+
+
+
+# Data Layouts
 
 These are actually just plain old objects with fields, but we give them names here for convenience.
 
-### enum - TransactionState
+## enum - TransactionState
 
 One of the following strings:
 - "Purchasing"
@@ -11,21 +66,21 @@ One of the following strings:
 - "Restored"
 - "Deferred"
 
-### Data - SKPaymentInfo
+## Data - SKPaymentInfo
 - `productIdentifier`: `string`
 - `quantity`: `int`
 - `applicationUsername`: `string`
 
-### Data - SKPaymentTransactionInfo
+## Data - SKPaymentTransactionInfo
 
 An object with the following fields
-- `payment`: A `SKPaymentInfo` object
-- `transactionState`: a `TransactionState` string
+- `payment`: A [SKPaymentInfo]() object
+- `transactionState`: a [TransactionState]() string
 - `transactionIdentifier`: `string`
 - `transactionDateUTC`: `string` UTC time in ISO-8601 format
 - `error`: null or a `string`
 
-### Data - ReceiptTransactionInfo
+## Data - ReceiptTransactionInfo
 
 An object with the following fields
 - `quantity`: `int`
@@ -38,7 +93,7 @@ An object with the following fields
 - `cancellationDate`: `string` UTC time in ISO-8601 format
 - `webOrderLineItemID`: `int`
 
-### Data - SKProductInformation
+## Data - SKProductInformation
 
 An object with the following fields
 - `price`: `string`
@@ -48,26 +103,8 @@ An object with the following fields
 - `localizedTitle`: `string`
 
 
-### Data - RequestProductResult
+## Data - RequestProductResult
 
 An object with the following fields:
-- `valid`: an array of `SKProductInformation`. These are the successfully validated products
+- `valid`: an array of [SKProductInformation](). These are the successfully validated products
 - `invalid`: an array of `strings`. These are the ids of the invalid products
-
-## Functions
-
-### Function - canMakePayments() -> bool
-
-### Function - getReceiptTransactions() -> array of ReceiptTransactionInfo objects
-
-### Function - requestProducts([productID0, productID1, .. etc]) -> RequestProductResult object
-Takes a single array of strings. Those strings must be products IDs as defined on iTunesConnect.
-
-### Function - addPayment(productID) -> Promise<SKPaymentTransactionInfo>
-### Function - addPayment(productID, applicationUserName) -> Promise<SKPaymentTransactionInfo>
-
-### Function - restoreTransactions() ->  Promise<Array<SKPaymentTransactionInfo>>
-### Function - restoreTransactions(applicationUserName) ->  Promise<Array<SKPaymentTransactionInfo>>
-
-### Function - refreshReciept() -> Promise<string>
-The string will be `success` on success and can be safely ignored
