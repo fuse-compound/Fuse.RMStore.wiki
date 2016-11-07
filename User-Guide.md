@@ -1,4 +1,3 @@
-# Fuse.RMStore
 
 `Fuse.RMStore` is a Fuse wrapper around the excellent [RMStore](https://github.com/robotmedia/RMStore) library. Apple's in-app purchase API isn't the prettiest thing to read or work with so RMStore cleans it up a little.
 
