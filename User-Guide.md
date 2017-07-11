@@ -90,11 +90,11 @@ So it's nice an easy to get hold of the product details, and to see what is and 
 
 This is nice and simple, you just call `addPayment` with the `productIdentifier` you validated using `requestProducts`
 
-    RMStore.requestProducts(["testsubscription0"]).then(function(result) {
-        console.log("Product request succeeded:");
-        console.log(JSON.stringify(result));
+    RMStore.addPayment("testsubscription0").then(function(result) {
+	    console.log("Product payment succeeded:");
+	    console.log(JSON.stringify(result));
     }).catch(function(e) {
-        console.log("Product request failed");
+	    console.log("Product request failed");
     });
 
 As before, this returns a promise. The promise resolves to a `SKPaymentTransactionInfo` object.
